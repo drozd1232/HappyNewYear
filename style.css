@@ -1,0 +1,651 @@
+:root {
+    --amber: #ffb23e;
+    --yellow: #e8c66a;
+    --copper: #b06a3b;
+    --dark: #26282a;
+    --snow: #e8f0f5;
+    --red: #c0362c
+}
+
+* {
+    box-sizing: border-box
+}
+
+[hidden] {
+    display: none !important
+}
+
+html {
+    scroll-behavior: smooth;
+    background: #1b1d1f
+}
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+    color: var(--snow);
+    font: 16px/1.5 "PT Mono", Consolas, monospace;
+    text-align: center
+}
+
+/* CUSTOM BACKGROUND — PLACE YOUR BACKGROUND HERE */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none
+}
+
+body::before {
+    background-image: url("fon.jpg");
+    background-size: cover;
+    background-position: 60% 65%;
+    background-repeat: no-repeat;
+}
+
+body::after {
+    background: rgba(0, 0, 0, .2)
+}
+
+/* затемнение: 0 … 1 */
+
+#snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10
+}
+
+h1,
+h2,
+b,
+button {
+    font-family: "Russo One", Impact, sans-serif;
+    font-weight: 400
+}
+
+h1 {
+    font-size: clamp(2rem, 8vw, 4.5rem);
+    color: var(--amber);
+    text-shadow: 0 0 8px var(--amber), 0 0 30px #e0701a;
+    animation: flicker 5s infinite
+}
+
+h2 {
+    color: var(--yellow);
+    margin-top: 0;
+    text-shadow: 0 0 12px #b06a3b
+}
+
+header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 100px 16px 40px
+}
+
+#ny:empty {
+    display: none
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 12px
+}
+
+footer {
+    padding: 60px 16px;
+    color: var(--yellow)
+}
+
+.panel {
+    border: 3px solid var(--copper);
+    border-radius: 6px;
+    padding: 24px 12px;
+    margin-bottom: 48px;
+    background: radial-gradient(circle at 10px 10px, #d9a27a 3px, transparent 4px) 0 0/calc(100% - 20px) calc(100% - 20px),
+        repeating-linear-gradient(95deg, #ffffff05 0 2px, transparent 2px 5px), linear-gradient(160deg, #3a3c3dd9, #222426d1 60%, #33291fd9);
+    box-shadow: inset 0 0 40px #000a, 0 10px 30px #0008
+}
+
+.timer {
+    display: flex;
+    justify-content: center;
+    gap: 1vw;
+    font-size: clamp(1.5rem, 7vw, 4rem);
+    max-width: 100%
+}
+
+.timer b {
+    display: flex;
+    gap: 2px
+}
+
+.timer b span {
+    width: .9em;
+    border-radius: .45em .45em 4px 4px;
+    border: 1px solid var(--copper);
+    background: #140d07;
+    color: #ffd58a;
+    text-shadow: 0 0 4px #ffd58a, 0 0 14px var(--amber), 0 0 28px #ff7a00;
+    box-shadow: inset 0 0 12px #ff8a0066, 0 0 14px #ff8a0044
+}
+
+.timer b {
+    animation: flicker 4s infinite
+}
+
+.timer small {
+    display: block;
+    font-size: clamp(.65rem, 2vw, .9rem)
+}
+
+.timer i {
+    color: var(--amber);
+    font-style: normal;
+    animation: blink 2s steps(1) infinite
+}
+
+button {
+    min-height: 48px;
+    padding: 10px 22px;
+    cursor: pointer;
+    color: #1d140b;
+    background: linear-gradient(#ffd27a, #c9822f);
+    border: 2px solid #6b3d1e;
+    border-radius: 4px;
+    font-size: 1rem;
+    margin: 6px
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: default
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--snow)
+}
+
+.stage {
+    position: relative;
+    max-width: 360px;
+    margin: auto
+}
+
+.stage canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: none;
+    border: 1px solid var(--copper);
+    background: #0005
+}
+
+#tool {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    font-size: 3rem;
+    pointer-events: none
+}
+
+.over {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #000b
+}
+
+.win {
+    font: 1.5rem "Russo One", Impact, sans-serif;
+    color: var(--amber);
+    text-shadow: 0 0 14px #ff8a00;
+    min-height: 1.5em
+}
+
+.pop {
+    animation: pop .7s
+}
+
+#garland {
+    display: flex;
+    justify-content: space-around;
+    border-top: 3px solid #111;
+    margin: 20px 0
+}
+
+#garland button {
+    --c: red;
+    position: relative;
+    width: 11%;
+    min-width: 0;
+    height: clamp(54px, 11vw, 130px);
+    min-height: 0;
+    margin: 8px 0 0;
+    padding: 0;
+    border-radius: 45% 45% 50% 50%;
+    background: #44484a;
+    border: 0;
+    border-top: 9px solid var(--copper)
+}
+
+#garland button.on {
+    background: radial-gradient(circle at 35% 30%, #fff, var(--c) 45%);
+    box-shadow: 0 0 14px var(--c), 0 0 36px var(--c);
+    animation: flicker 3s infinite
+}
+
+#garland.party button {
+    animation: shine 1.2s infinite alternate;
+    animation-delay: var(--t)
+}
+
+.spark {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 3px;
+    height: 10px;
+    background: #fff6c0;
+    pointer-events: none
+}
+
+input {
+    width: min(100%, 360px);
+    min-height: 48px;
+    padding: 8px;
+    font: inherit;
+    background: #150f09;
+    color: #ffe2ad;
+    border: 2px solid var(--copper)
+}
+
+#form {
+    margin-top: 16px
+}
+
+#star {
+    font-size: 4rem;
+    color: #ffe08a;
+    text-shadow: 0 0 20px var(--amber), 0 0 50px #ff8a00
+}
+
+/* крупные игровые блоки */
+main .panel {
+    font-size: 1.2rem;
+    padding: 40px 16px;
+    margin-bottom: 80px
+}
+
+main h2 {
+    font-size: clamp(1.6rem, 5vw, 3rem)
+}
+
+main .stage {
+    max-width: min(900px, calc(75vh * 320 / 260))
+}
+
+main .stage.tall {
+    max-width: min(800px, calc(82vh * 360 / 460))
+}
+
+main button {
+    font-size: 1.2rem;
+    min-height: 56px
+}
+
+#tool {
+    font-size: clamp(3rem, 7vw, 5rem)
+}
+
+input {
+    width: min(100%, 640px);
+    min-height: 60px
+}
+
+#garland {
+    margin: 48px 0
+}
+
+/* новогодние декорации */
+.panel {
+    position: relative
+}
+
+.panel,
+main .panel {
+    padding-top: 64px
+}
+
+header::before,
+.panel::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 70px;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%2270%22%3E%3Cpath%20d%3D%22M-3%2015l-4%2011M-3%2015l-4%20-10M0%2014l-8%208M6%2015l-6%209M9%2016l1%20-10M9%2016l10%208M9%2016l-7%20-6M12%2017l1%20-9M15%2017l-10%207M18%2018l7%20-8M18%2018l0%20-9M21%2018l0%2014M24%2019l-4%209M24%2019l1%208M27%2020l-4%20-14M33%2021l-2%2014M36%2021l6%20-9M39%2022l5%20-7M39%2022l-6%2011M39%2022l5%2014M39%2022l-4%2010M42%2022l-4%2013M42%2022l6%20-5M45%2023l5%20-9M45%2023l7%20-4M48%2023l8%208M48%2023l-6%2010M51%2024l-11%20-7M54%2024l-8%207M60%2025l1%20-15M60%2025l-10%208M63%2026l2%20-14M63%2026l-4%20-13M63%2026l8%2011M69%2027l-5%2013M69%2027l6%20-6M72%2027l3%20-8M78%2028l-10%20-9M78%2028l-6%20-14M81%2028l-7%2012M87%2029l-10%2010M90%2029l-8%20-6M93%2029l-7%207M93%2029l-8%20-7M96%2029l4%20-14M96%2029l4%2012M96%2029l4%2011M99%2029l3%2012M102%2030l5%207M105%2030l-8%20-9M108%2030l7%2013M108%2030l6%20-7M111%2030l8%20-10M111%2030l7%20-9M114%2030l-6%20-9M117%2030l5%20-13M123%2030l11%208M126%2030l-1%20-10M126%2030l-6%206M126%2030l-3%2013M129%2030l-8%2010M132%2030l2%20-8M135%2030l7%20-12M138%2030l9%20-12M138%2030l-0%20-10M141%2029l-1%20-8M141%2029l-1%20-11M141%2029l5%20-13M144%2029l-2%20-13M150%2029l-6%20-7M156%2028l1%2013M156%2028l3%208M159%2028l-9%20-9M159%2028l2%20-10M162%2028l-6%20-10M165%2027l7%20-4M168%2027l-5%20-9M168%2027l-5%2013M171%2027l-8%20-13M171%2027l-2%20-14M171%2027l-8%20-5M174%2026l2%20-13M177%2026l-9%20-6M177%2026l-8%20-10M180%2025l9%209M180%2025l0%2012M180%2025l8%204M183%2025l-9%207M189%2024l-1%2010M189%2024l-4%2010M192%2023l2%20-8M192%2023l2%20-10M192%2023l9%2011M195%2023l7%20-11M198%2022l1%2012M198%2022l9%20-11M198%2022l0%20-10M201%2022l5%20-11M204%2021l3%2014M204%2021l3%20-8M204%2021l-5%20-13M207%2021l0%2013M207%2021l7%20-5M210%2020l-3%208M213%2020l7%207M219%2018l-5%20-10M219%2018l4%2014M222%2018l-5%208M222%2018l-8%206M228%2017l-9%208M237%2015l-4%2011M237%2015l-4%20-10M240%2014l-8%208M246%2015l-6%209M249%2016l1%20-10M249%2016l10%208M249%2016l-7%20-6%22%20stroke%3D%22%23173d2b%22%20stroke-width%3D%221.8%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M-9%2016l-6%20-9M-9%2016l-11%20-8M-6%2015l6%20-9M-6%2015l-8%20-8M-3%2015l9%207M0%2014l1%20-15M0%2014l-7%20-13M3%2015l6%209M6%2015l-6%20-13M12%2017l4%20-12M12%2017l-8%209M12%2017l7%20-8M15%2017l-3%20-9M15%2017l-4%20-10M18%2018l-7%207M21%2018l8%20-9M21%2018l8%20-11M27%2020l3%2014M27%2020l10%207M30%2020l-1%20-12M30%2020l-5%20-7M33%2021l-12%20-9M33%2021l1%2010M36%2021l-4%207M45%2023l10%20-10M48%2023l-1%2012M48%2023l-7%2011M51%2024l-9%20-11M51%2024l-10%20-7M54%2024l-8%20-7M57%2025l8%205M57%2025l10%206M66%2026l-5%20-12M69%2027l4%20-11M72%2027l8%206M72%2027l-8%20-11M75%2027l-0%20-14M75%2027l-6%20-7M78%2028l-6%208M78%2028l-10%20-10M81%2028l0%20-10M81%2028l1%209M81%2028l4%20-12M84%2028l-5%2010M84%2028l-6%20-11M84%2028l-6%20-10M87%2029l4%2013M90%2029l7%209M90%2029l6%20-12M90%2029l7%205M93%2029l9%208M99%2029l7%207M99%2029l-5%2014M102%2030l-2%20-10M102%2030l-2%2013M105%2030l6%207M108%2030l10%2010M108%2030l-7%20-6M111%2030l-9%2011M111%2030l1%20-13M114%2030l-4%20-11M117%2030l-7%20-5M120%2030l7%20-11M120%2030l9%2010M123%2030l-7%208M123%2030l3%209M126%2030l9%2010M129%2030l-5%20-11M132%2030l-6%208M132%2030l6%20-7M138%2030l8%2010M141%2029l-0%2012M144%2029l6%20-7M147%2029l-3%2014M147%2029l-6%20-9M147%2029l6%20-6M153%2029l-9%20-12M156%2028l-11%208M156%2028l2%2012M159%2028l-3%2013M162%2028l9%207M162%2028l9%20-8M165%2027l6%20-6M174%2026l-9%20-12M177%2026l7%206M180%2025l7%20-9M183%2025l-2%208M186%2024l7%20-9M186%2024l9%20-6M189%2024l1%20-9M189%2024l-9%207M192%2023l6%20-7M195%2023l-7%208M201%2022l1%20-9M204%2021l2%20-9M207%2021l-1%20-9M210%2020l4%20-14M210%2020l-0%20-9M213%2020l-1%20-9M213%2020l-11%20-10M213%2020l-6%2012M216%2019l-9%2010M216%2019l1%209M219%2018l-5%20-11M222%2018l1%20-13M222%2018l7%205M225%2017l-4%209M225%2017l-8%2013M228%2017l-10%209M231%2016l-6%20-9M231%2016l-11%20-8M234%2015l6%20-9M234%2015l-8%20-8M237%2015l9%207M240%2014l1%20-15M240%2014l-7%20-13M243%2015l6%209M246%2015l-6%20-13%22%20stroke%3D%22%2325603f%22%20stroke-width%3D%221.8%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M-9%2016l-9%2010M-9%2016l-8%205M-6%2015l0%20-14M-3%2015l-3%2014M3%2015l-3%2012M3%2015l1%209M3%2015l-1%20-11M6%2015l13%20-7M6%2015l4%209M9%2016l-4%20-11M15%2017l-6%205M21%2018l-7%20-5M24%2019l-8%20-11M27%2020l8%20-6M33%2021l-4%2014M36%2021l5%2014M42%2022l9%209M42%2022l7%2010M45%2023l-7%206M57%2025l1%20-12M57%2025l3%2012M60%2025l4%209M60%2025l3%2012M63%2026l-5%208M66%2026l12%20-9M66%2026l0%20-12M69%2027l2%20-12M72%2027l4%2014M75%2027l1%20-11M75%2027l-8%20-6M84%2028l-4%2011M87%2029l10%2010M87%2029l9%20-8M93%2029l-11%20-10M99%2029l2%2013M102%2030l6%20-7M105%2030l9%20-5M105%2030l-10%20-8M117%2030l5%208M120%2030l-0%2015M120%2030l-4%20-8M123%2030l3%209M129%2030l-1%20-8M129%2030l-4%20-11M135%2030l-4%20-11M135%2030l6%20-6M135%2030l3%20-10M138%2030l2%20-13M144%2029l1%20-8M144%2029l12%208M147%2029l-3%2012M150%2029l1%2011M150%2029l1%20-8M153%2029l-7%204M153%2029l3%20-15M153%2029l8%2011M159%2028l2%20-9M162%2028l1%2012M165%2027l8%20-9M165%2027l10%207M168%2027l8%20-10M171%2027l-8%2013M174%2026l7%205M174%2026l5%20-11M177%2026l-7%20-5M183%2025l8%207M186%2024l5%20-13M195%2023l-2%2012M195%2023l-5%2012M198%2022l7%20-5M201%2022l9%20-7M201%2022l1%209M207%2021l-10%208M210%2020l-1%20-13M216%2019l3%209M216%2019l-1%2011M219%2018l1%208M225%2017l-2%209M228%2017l-2%20-13M231%2016l-9%2010M231%2016l-8%205M234%2015l0%20-14M237%2015l-3%2014M243%2015l-3%2012M243%2015l1%209M243%2015l-1%20-11M246%2015l13%20-7M246%2015l4%209M249%2016l-4%20-11%22%20stroke%3D%22%233b7a52%22%20stroke-width%3D%221.8%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M-6%2015l5%2013M0%2014l-5%20-6M18%2018l5%2013M24%2019l8%2010M30%2020l8%208M30%2020l-7%204M36%2021l11%20-8M51%2024l5%208M54%2024l-2%20-14M54%2024l5%207M66%2026l6%2012M96%2029l2%20-8M114%2030l6%209M114%2030l-2%209M117%2030l-1%2013M132%2030l12%208M150%2029l6%20-12M168%2027l-0%20-10M183%2025l-6%2013M186%2024l-11%20-7M225%2017l-7%20-10M228%2017l-12%208M234%2015l5%2013M240%2014l-5%20-6%22%20stroke%3D%22%23cfe2ee%22%20stroke-width%3D%221.8%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%2235%22%20cy%3D%2238%22%20r%3D%2214%22%20fill%3D%22%23ffb23e%22%20opacity%3D%22.3%22/%3E%3Crect%20x%3D%2231%22%20y%3D%2225%22%20width%3D%228%22%20height%3D%226%22%20fill%3D%22%23b06a3b%22/%3E%3Cellipse%20cx%3D%2235%22%20cy%3D%2238%22%20rx%3D%226%22%20ry%3D%228%22%20fill%3D%22%23ffb23e%22/%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2235%22%20r%3D%222%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2295%22%20cy%3D%2246%22%20r%3D%2214%22%20fill%3D%22%23ff4a36%22%20opacity%3D%22.3%22/%3E%3Crect%20x%3D%2291%22%20y%3D%2233%22%20width%3D%228%22%20height%3D%226%22%20fill%3D%22%23b06a3b%22/%3E%3Cellipse%20cx%3D%2295%22%20cy%3D%2246%22%20rx%3D%226%22%20ry%3D%228%22%20fill%3D%22%23ff4a36%22/%3E%3Ccircle%20cx%3D%2293%22%20cy%3D%2243%22%20r%3D%222%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22205%22%20cy%3D%2238%22%20r%3D%2214%22%20fill%3D%22%23ffd86b%22%20opacity%3D%22.3%22/%3E%3Crect%20x%3D%22201%22%20y%3D%2225%22%20width%3D%228%22%20height%3D%226%22%20fill%3D%22%23b06a3b%22/%3E%3Cellipse%20cx%3D%22205%22%20cy%3D%2238%22%20rx%3D%226%22%20ry%3D%228%22%20fill%3D%22%23ffd86b%22/%3E%3Ccircle%20cx%3D%22203%22%20cy%3D%2235%22%20r%3D%222%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M155%2028v10%22%20stroke%3D%22%23e8c66a%22/%3E%3Ccircle%20cx%3D%22155%22%20cy%3D%2249%22%20r%3D%2211%22%20fill%3D%22%23a9251d%22%20stroke%3D%22%23e8c66a%22/%3E%3Ccircle%20cx%3D%22151%22%20cy%3D%2245%22%20r%3D%223%22%20fill%3D%22%23ffd9d0%22/%3E%3C/svg%3E") repeat-x;
+    animation: glow 2.5s ease-in-out infinite alternate
+}
+
+header::before {
+    top: 0
+}
+
+.panel::before {
+    top: -20px;
+    left: -8px;
+    right: -8px
+}
+
+.baubles i {
+    position: absolute;
+    top: 30px;
+    left: var(--x);
+    width: 2px;
+    height: var(--l);
+    background: #e8c66a99;
+    transform-origin: top;
+    animation: swing 4s ease-in-out infinite alternate;
+    pointer-events: none
+}
+
+.baubles i::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    translate: -50%;
+    width: clamp(26px, 4vw, 54px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #fff 0 5%, var(--c) 30%, #2a0d08);
+    box-shadow: 0 0 22px var(--c)
+}
+
+@media (max-width:1100px) {
+    .baubles i {
+        height: 28px
+    }
+}
+
+@keyframes glow {
+    from {
+        filter: brightness(.85)
+    }
+
+    to {
+        filter: brightness(1.25)
+    }
+}
+
+@keyframes swing {
+    from {
+        rotate: -4deg
+    }
+
+    to {
+        rotate: 4deg
+    }
+}
+
+#box {
+    display: block;
+    width: clamp(260px, 45vw, 440px);
+    margin: 24px auto;
+    padding: 0;
+    background: none;
+    border: 0
+}
+
+#box svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible
+}
+
+.lid {
+    transform-origin: 100px 78px;
+    transition: transform .9s cubic-bezier(.3, 1.5, .5, 1)
+}
+
+#box.open .lid {
+    transform: translate(-18px, -34px) rotate(-18deg)
+}
+
+.glow {
+    opacity: 0;
+    transition: opacity .9s
+}
+
+#box.open .glow {
+    opacity: 1
+}
+
+.tw {
+    animation: blink 2s ease-in-out infinite
+}
+
+@keyframes flicker {
+
+    0%,
+    18%,
+    22%,
+    62%,
+    100% {
+        opacity: 1
+    }
+
+    20% {
+        opacity: .6
+    }
+
+    64% {
+        opacity: .82
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: .2
+    }
+}
+
+@keyframes pop {
+    40% {
+        transform: scale(1.08) rotate(-2deg)
+    }
+}
+
+@keyframes shine {
+    from {
+        filter: brightness(.6)
+    }
+
+    to {
+        filter: brightness(1.5) hue-rotate(60deg)
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important
+    }
+
+    html {
+        scroll-behavior: auto
+    }
+}
+
+/* Дед Мороз на тройке: пролетает за блоками раз в 30 секунд */
+#moroz {
+    --coat: #2f68a8;
+    position: fixed;
+    top: 8vh;
+    left: 0;
+    width: clamp(360px, 58vw, 1000px);
+    z-index: -1;
+    pointer-events: none;
+    animation: fly 30s linear 6s infinite both
+}
+
+#moroz svg {
+    display: block;
+    width: 100%;
+    filter: drop-shadow(0 0 8px #8fc4ff77);
+    animation: bob 2.6s ease-in-out infinite alternate
+}
+
+.la,
+.lb {
+    transform-box: view-box;
+    animation: gallop .55s ease-in-out infinite alternate
+}
+
+.lb {
+    animation-delay: -.55s
+}
+
+@keyframes gallop {
+    from {
+        rotate: 11deg
+    }
+
+    to {
+        rotate: -11deg
+    }
+}
+
+@keyframes bob {
+    to {
+        transform: translateY(10px) rotate(-1deg)
+    }
+}
+
+@keyframes fly {
+    0% {
+        transform: translate(-105%, 50px)
+    }
+
+    18% {
+        transform: translate(8vw, 0)
+    }
+
+    36% {
+        transform: translate(38vw, 25px)
+    }
+
+    55%,
+    100% {
+        transform: translate(105vw, -45px)
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    #moroz {
+        display: none
+    }
+}
+
+/* переключатель звука */
+.sound {
+    display: block;
+    width: max-content;
+    margin: 12px auto 20px;
+    cursor: pointer
+}
+
+.sound input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    min-height: 0
+}
+
+.sound span {
+    display: block;
+    padding: 12px 28px;
+    border: 3px solid #777;
+    border-radius: 40px;
+    background: #1c1d1f;
+    color: #bbb;
+    font: 1.3rem "Russo One", Impact, sans-serif
+}
+
+.sound span::after {
+    content: "🔇 Звук выключен"
+}
+
+.sound input:checked+span {
+    background: linear-gradient(#ffd27a, #c9822f);
+    color: #1d140b;
+    border-color: #fff0b0;
+    box-shadow: 0 0 22px #ffb23e
+}
+
+.sound input:checked+span::after {
+    content: "🔊 Звук включён"
+}
+
+.sound input:focus-visible+span {
+    outline: 3px solid var(--snow)
+}
+
+/* кнопки перехода к мини-играм */
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 860px;
+    margin-top: 24px
+}
+
+.nav a {
+    flex: 1 1 180px;
+    padding: 15px 12px;
+    border: 2px solid var(--copper);
+    border-radius: 6px;
+    background: linear-gradient(#3a3c3d, #1f1a15);
+    color: #ffd58a;
+    text-decoration: none;
+    font: 1.1rem "Russo One", Impact, sans-serif;
+    box-shadow: inset 0 0 14px #ff8a0044, 0 6px 16px #0008
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+    color: #1d140b;
+    background: linear-gradient(#ffd27a, #c9822f);
+    box-shadow: 0 0 22px #ffb23e
+}
+
+@media (max-width:520px) {
+    .nav a {
+        flex-basis: 42%;
+        font-size: 1rem
+    }
+}
+
+main>section {
+    scroll-margin-top: 36px
+}
